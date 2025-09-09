@@ -6,6 +6,11 @@ import { Pipe } from '@angular/core';
 })
 export class FirstTitleCasePipe implements PipeTransform {
   transform(value: string | undefined): string {
-    return value ? value[0].toUpperCase() + value.slice(1) : '';
+    // Return value ? value[0].toUperCase() + value.slice(1) : '';
+    if (!value) return '';
+    return value
+      .split(' ')
+      .map(word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+      .join(' ');
   }
 }
